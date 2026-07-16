@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>ProjectIntelligence.Analyzer</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Must be loaded and registered (MSBuildLocator.RegisterDefaults) before any
+         Microsoft.CodeAnalysis.MSBuild types are touched. See Program.cs in the Cli project. -->
+    <PackageReference Include="Microsoft.Build.Locator" Version="1.7.8" />
+
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="4.11.0" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="4.11.0" />
+    <PackageReference Include="Microsoft.CodeAnalysis.Workspaces.MSBuild" Version="4.11.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ProjectIntelligence.Core\ProjectIntelligence.Core.csproj" />
+  </ItemGroup>
+
+</Project>
